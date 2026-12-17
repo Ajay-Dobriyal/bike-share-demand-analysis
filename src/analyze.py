@@ -14,7 +14,7 @@ def main():
     rng = np.random.default_rng(79)
     hours = pd.date_range("2025-04-01", periods=24 * 90, freq="h")
     hour = hours.hour.to_numpy()
-    weekend = (hours.dayofweek >= 5).astype(int)
+    weekend = (hours.day_of_week >= 5).astype(int)
     weather = rng.choice(["Clear", "Cloudy", "Rain"], len(hours), p=[.58, .30, .12])
     commute = 18 * np.exp(-((hour - 8) / 2.2) ** 2) + 22 * np.exp(-((hour - 17) / 2.8) ** 2)
     leisure = 10 * np.exp(-((hour - 13) / 4.0) ** 2)
